@@ -1,0 +1,421 @@
+/* =========================================
+   CUNHA & LOBO ADVOCACIA
+   Responsive Stylesheet
+   NJG Software
+========================================= */
+
+
+/* =========================================
+   1. TABLETS
+   768px - 991px
+========================================= */
+
+@media (max-width: 991px) {
+
+    /* General */
+
+    .section-padding {
+        padding: 90px 0;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        min-height: 85px;
+    }
+
+    .navbar-collapse {
+        margin-top: 15px;
+        padding: 20px;
+
+        background-color: var(--color-dark);
+
+        border: 1px solid var(--color-border);
+    }
+
+    .navbar-nav {
+        align-items: stretch !important;
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 12px 5px !important;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-item.ms-lg-3 {
+        margin-top: 10px;
+        margin-left: 0 !important;
+    }
+
+    .btn-contact {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 720px;
+        height: 90vh;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .hero-text {
+        max-width: 650px;
+    }
+
+    .hero-footer {
+        bottom: 30px;
+    }
+
+    /* About */
+
+    .about-content {
+        padding: 50px 0 0;
+    }
+
+    .about-image img {
+        height: 450px;
+    }
+
+    /* Approach */
+
+    .approach-section h2 {
+        max-width: 600px;
+        margin-bottom: 45px;
+    }
+
+    /* Contact */
+
+    .contact-information {
+        padding-left: 0;
+        margin-top: 60px;
+    }
+
+}
+
+
+/* =========================================
+   2. MOBILE
+   0px - 767px
+========================================= */
+
+@media (max-width: 767px) {
+
+    /* General */
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        min-height: 78px;
+    }
+
+    .logo {
+        width: 120px;
+    }
+
+    .navbar-collapse {
+        margin-top: 12px;
+        padding: 18px;
+    }
+
+    .nav-link {
+        font-size: 0.8rem;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 720px;
+        height: auto;
+        max-height: none;
+
+        padding: 140px 0 40px;
+    }
+
+    .hero-background img {
+        object-position: 60% center;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(90deg,
+                rgba(17, 17, 16, 0.94),
+                rgba(17, 17, 16, 0.72)),
+            linear-gradient(0deg,
+                rgba(17, 17, 16, 0.5),
+                transparent);
+    }
+
+    .hero-content {
+        padding-top: 0;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(3.2rem, 12vw, 4.5rem);
+        margin-bottom: 22px;
+    }
+
+    .hero-text p {
+        font-size: 0.85rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+
+    .hero-footer {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+
+        margin-top: 65px;
+
+        flex-direction: column;
+        gap: 10px;
+
+        font-size: 0.6rem;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-scroll {
+        margin-top: 5px;
+    }
+
+    /* About */
+
+    .about-image {
+        padding: 0 20px 20px 0;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-content {
+        padding-top: 45px;
+    }
+
+    .about-content h2 {
+        font-size: 2.8rem;
+    }
+
+    /* Section headings */
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+        font-size: 2.8rem;
+    }
+
+    /* Practice areas */
+
+    .practice-card {
+        min-height: auto;
+        padding: 35px 28px;
+    }
+
+    .practice-number {
+        margin-bottom: 25px;
+    }
+
+    /* Approach */
+
+    .approach-section h2 {
+        max-width: 100%;
+        font-size: 2.8rem;
+    }
+
+    .approach-item h3 {
+        font-size: 1.5rem;
+    }
+
+    /* Reviews */
+
+    .google-rating strong {
+        font-size: 4rem;
+    }
+
+    /* Contact */
+
+    .contact-section h2 {
+        font-size: 2.8rem;
+    }
+
+    .contact-information {
+        margin-top: 50px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        text-align: center;
+    }
+
+    .footer-logo {
+        margin: 0 auto 15px;
+    }
+
+    .site-footer .text-lg-end {
+        margin-top: 30px;
+        text-align: center !important;
+    }
+
+    /* Floating WhatsApp */
+
+    .whatsapp-float {
+        right: 18px;
+        bottom: 18px;
+
+        width: 54px;
+        height: 54px;
+    }
+
+    .whatsapp-float svg {
+        width: 25px;
+        height: 25px;
+    }
+
+}
+
+
+/* =========================================
+   3. SMALL MOBILE
+   Below 480px
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* Hero */
+
+    .hero {
+        min-height: 680px;
+        padding-top: 125px;
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+    }
+
+    .hero-actions a {
+        padding: 13px 18px;
+    }
+
+    /* Typography */
+
+    .section-eyebrow {
+        font-size: 0.63rem;
+        letter-spacing: 2px;
+    }
+
+    .about-content h2,
+    .section-heading h2,
+    .approach-section h2,
+    .contact-section h2 {
+        font-size: 2.5rem;
+    }
+
+    /* About */
+
+    .about-image img {
+        height: 300px;
+    }
+
+    /* Practice areas */
+
+    .practice-card {
+        padding: 30px 24px;
+    }
+
+    /* Reviews */
+
+    .google-rating strong {
+        font-size: 3.6rem;
+    }
+
+    .google-rating span {
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+    }
+
+    /* Contact */
+
+    .contact-item p {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+/* =========================================
+   4. LARGE SCREENS
+   Above 1400px
+========================================= */
+
+@media (min-width: 1400px) {
+
+    .hero-content {
+        max-width: 1320px;
+    }
+
+    .hero-text {
+        max-width: 850px;
+    }
+
+    .section-padding {
+        padding: 140px 0;
+    }
+
+}
+
+
+/* =========================================
+   5. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

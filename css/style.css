@@ -1,0 +1,901 @@
+/* =========================================
+   CUNHA & LOBO ADVOCACIA
+   Main Stylesheet
+   NJG Software
+========================================= */
+
+
+/* =========================================
+   1. VARIABLES
+========================================= */
+
+:root {
+    --color-black: #111110;
+    --color-dark: #191817;
+    --color-dark-soft: #22201e;
+
+    --color-gold: #b49a70;
+    --color-gold-light: #c9b28c;
+
+    --color-ivory: #e9e4da;
+    --color-white: #ffffff;
+    --color-gray: #a7a39c;
+
+    --color-border: rgba(180, 154, 112, 0.25);
+
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --transition: all 0.35s ease;
+}
+
+
+/* =========================================
+   2. RESET & GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+}
+
+.section-padding {
+    padding: 120px 0;
+}
+
+.container {
+    position: relative;
+}
+
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+}
+
+h2 {
+    font-size: clamp(2.7rem, 4vw, 4.2rem);
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+p {
+    color: var(--color-gray);
+    margin-bottom: 0;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 25px;
+
+    color: var(--color-gold);
+
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   4. ACCESSIBILITY
+========================================= */
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+
+    padding: 12px 20px;
+
+    background-color: var(--color-gold);
+    color: var(--color-black);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transform: translateY(-150%);
+    transition: transform 0.25s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   5. HEADER & NAVIGATION
+========================================= */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(17, 17, 16, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: var(--transition);
+}
+
+/* Estado aplicado pelo JavaScript durante a rolagem */
+
+.site-header.is-scrolled {
+    position: fixed;
+
+    background: rgba(17, 17, 16, 0.96);
+    border-bottom-color: var(--color-border);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.navbar {
+    min-height: 95px;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    margin: 0;
+}
+
+.logo {
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15%;
+}
+
+.navbar-nav {
+    gap: 12px;
+}
+
+.nav-link {
+    position: relative;
+
+    padding: 12px 10px !important;
+
+    color: rgba(255, 255, 255, 0.78) !important;
+
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+
+    width: 0;
+    height: 1px;
+
+    background-color: var(--color-gold);
+
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-gold) !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: calc(100% - 20px);
+}
+
+.btn-contact {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    background-color: transparent;
+    color: var(--color-gold) !important;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 0;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: var(--transition);
+}
+
+.btn-contact:hover {
+    background-color: var(--color-gold);
+    color: var(--color-black) !important;
+}
+
+.navbar-toggler {
+    padding: 8px 10px;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 0;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+
+/* =========================================
+   6. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 780px;
+    height: 100vh;
+    max-height: 1000px;
+
+    overflow: hidden;
+
+    background-color: var(--color-black);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-background img {
+    width: 100%;
+    height: 100%;
+    margin-top: 130px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(90deg,
+            rgba(17, 17, 16, 0.95) 0%,
+            rgba(17, 17, 16, 0.82) 40%,
+            rgba(17, 17, 16, 0.38) 100%),
+        linear-gradient(0deg,
+            rgba(17, 17, 16, 0.65) 0%,
+            transparent 40%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    padding-top: 100px;
+}
+
+.hero-text {
+    max-width: 760px;
+}
+
+.hero-text h1 {
+    margin-bottom: 28px;
+    color: var(--color-white);
+}
+
+.hero-text h1 span {
+    display: block;
+
+    color: var(--color-gold-light);
+    font-style: italic;
+}
+
+.hero-text p {
+    max-width: 540px;
+    margin-bottom: 38px;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-primary-custom,
+.btn-outline-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 14px 30px;
+
+    border-radius: 0;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: var(--transition);
+}
+
+.btn-primary-custom {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+
+    border: 1px solid var(--color-gold);
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--color-gold-light);
+    border-color: var(--color-gold-light);
+    color: var(--color-black);
+
+    transform: translateY(-3px);
+}
+
+.btn-outline-custom {
+    background-color: transparent;
+    color: var(--color-white);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.btn-outline-custom:hover {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-black);
+}
+
+/* Informações na parte inferior do hero */
+
+.hero-footer {
+    position: absolute;
+    bottom: -80px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: rgba(255, 255, 255, 0.6);
+
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Indicador de rolagem */
+
+.hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: var(--transition);
+}
+
+.hero-scroll:hover {
+    color: var(--color-gold-light);
+}
+
+.hero-scroll::after {
+    content: "";
+
+    display: block;
+
+    width: 35px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+
+/* =========================================
+   7. ABOUT SECTION
+========================================= */
+
+.about-section {
+    background-color: var(--color-dark);
+}
+
+.about-image {
+    position: relative;
+    padding: 0 35px 35px 0;
+}
+
+.about-image::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+
+    width: 75%;
+    height: 75%;
+
+    border: 1px solid var(--color-gold);
+}
+
+.about-image img {
+    position: relative;
+    z-index: 1;
+
+    width: 500px;
+    height: 500px;
+
+    object-fit: fill;
+}
+
+.about-content {
+    padding: 30px 0 30px 55px;
+}
+
+.about-content h2 {
+    margin-bottom: 30px;
+    color: var(--color-white);
+}
+
+.about-content p {
+    margin-bottom: 18px;
+
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+.text-link {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: var(--color-gold);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.text-link:hover {
+    color: var(--color-gold-light);
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   8. PRACTICE AREAS
+========================================= */
+
+.practice-section {
+    background-color: var(--color-black);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 65px;
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 20px;
+    color: var(--color-white);
+}
+
+.section-heading p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.practice-card {
+    position: relative;
+
+    height: 100%;
+    min-height: 290px;
+
+    padding: 40px 32px;
+
+    background-color: var(--color-dark);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    transition: var(--transition);
+}
+
+.practice-card:hover {
+    border-color: var(--color-border);
+    transform: translateY(-7px);
+}
+
+.practice-number {
+    display: block;
+
+    margin-bottom: 35px;
+
+    color: var(--color-gold);
+
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+.practice-card h3 {
+    margin-bottom: 15px;
+    color: var(--color-white);
+}
+
+.practice-card p {
+    margin-bottom: 25px;
+
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.practice-card a {
+    color: var(--color-gold);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.practice-card a:hover {
+    color: var(--color-gold-light);
+}
+
+
+/* =========================================
+   9. APPROACH SECTION
+========================================= */
+
+.approach-section {
+    background-color: var(--color-dark);
+}
+
+.approach-section h2 {
+    max-width: 420px;
+    color: var(--color-white);
+}
+
+.approach-item {
+    padding: 0 0 30px;
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.approach-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.approach-item h3 {
+    margin-bottom: 12px;
+
+    color: var(--color-gold-light);
+
+    font-size: 1.7rem;
+}
+
+.approach-item p {
+    max-width: 600px;
+
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   10. REVIEWS SECTION
+========================================= */
+
+.reviews-section {
+    background-color: var(--color-black);
+}
+
+.google-rating {
+    margin-top: 35px;
+}
+
+.google-rating strong {
+    display: block;
+
+    color: var(--color-white);
+
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.google-rating span {
+    display: block;
+
+    margin: 12px 0;
+
+    color: var(--color-gold);
+
+    font-size: 1.4rem;
+    letter-spacing: 5px;
+}
+
+.google-rating p {
+    font-size: 0.78rem;
+}
+
+.reviews-footer {
+    text-align: center;
+}
+
+.reviews-footer a {
+    display: inline-block;
+
+    color: var(--color-gold);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.reviews-footer a:hover {
+    color: var(--color-gold-light);
+}
+
+
+/* =========================================
+   11. CONTACT SECTION
+========================================= */
+
+.contact-section {
+    background-color: var(--color-dark);
+}
+
+.contact-section h2 {
+    max-width: 520px;
+    margin-bottom: 25px;
+
+    color: var(--color-white);
+}
+
+.contact-section .row>div:first-child>p {
+    max-width: 430px;
+    margin-bottom: 35px;
+
+    font-size: 0.9rem;
+}
+
+.contact-information {
+    padding-left: 60px;
+}
+
+.contact-item {
+    padding: 0 0 25px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-item span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--color-gold);
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.contact-item p {
+    color: var(--color-white);
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.contact-item a {
+    color: var(--color-white);
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--color-gold-light);
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.site-footer {
+    padding: 55px 0;
+
+    background-color: #0c0c0b;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-logo {
+    width: 125px;
+    margin-bottom: 15px;
+    border-radius: 15%;
+}
+
+.site-footer p {
+    color: var(--color-gray);
+    font-size: 0.72rem;
+}
+
+.site-footer a {
+    color: var(--color-gray);
+}
+
+.site-footer a:hover {
+    color: var(--color-gold-light);
+}
+
+
+/* =========================================
+   13. FLOATING WHATSAPP BUTTON
+========================================= */
+
+.whatsapp-float {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 1100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background-color: #25d366;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    transition: var(--transition);
+}
+
+.whatsapp-float svg {
+    width: 27px;
+    height: 27px;
+    fill: currentColor;
+}
+
+.whatsapp-float:hover {
+    background-color: #1ebe5d;
+    color: #ffffff;
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.whatsapp-float:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   14. SCROLL REVEAL PREPARATION
+========================================= */
+
+/*
+   Os elementos data-reveal permanecem visíveis por padrão.
+   A classe is-visible será utilizada pelo JavaScript
+   quando implementarmos as animações.
+*/
+
+[data-reveal] {
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+
+/* =========================================
+   END OF MAIN STYLESHEET
+========================================= */
